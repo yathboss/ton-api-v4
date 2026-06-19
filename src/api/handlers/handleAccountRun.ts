@@ -94,10 +94,13 @@ export function handleAccountRun(client: LiteClient, sync: BlockSync) {
                     .send('403 Forbidden');
                 return;
             }
+
+            // Fetch account state to resolve the correct shard block
+            let state = await client.getAccountState(address, mcInfo.id);
+
             // Enable work-around for some contracts
             let wa = enableWorkaround.get(address.toString());
             if (wa === command) {
-                let state = await client.getAccountState(address, mcInfo.id);
 
                 // If no active account
                 if (!state.state || state.state.storage.state.type !== 'active') {
@@ -189,7 +192,7 @@ export function handleAccountRun(client: LiteClient, sync: BlockSync) {
             }
 
             // Normal execution
-            let result = await client.runMethod(address, command, parsedArgs, mcInfo.id);
+            let result = await client.runMethod(address, command, parsedArgs, state.shardBlock);
             let resultParsed = result.result ? parseTuple(Cell.fromBoc(Buffer.from(result.result!, 'base64'))[0]) : null;
 
             // Return data

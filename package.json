@@ -10,17 +10,17 @@
     "dist"
   ],
   "scripts": {
-    "build": "rm -fr dist && tsc --declaration",
-    "dev": "yarn build && node ./dist/index.js",
+    "build": "node -e \"require('fs').rmSync('dist', { recursive: true, force: true })\" && tsc --declaration",
+    "dev": "node .yarn/releases/yarn-3.4.1.cjs build && node ./dist/index.js",
     "docker": "./docker.sh",
     "test": "jest"
   },
   "devDependencies": {
+    "@ton/test-utils": "^0.7.0",
     "@types/bn.js": "^5.1.0",
     "@types/jest": "^27.0.1",
     "@types/node": "^16.7.10",
     "@types/ws": "^8.5.3",
-    "@ton/test-utils": "^0.7.0",
     "buffer": "^6.0.3",
     "expect": "^27.1.0",
     "jest": "^27.1.0",
